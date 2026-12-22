@@ -25,18 +25,18 @@ public void OnMapStart()
 	UpdateClasses();
 }
 
-public Action Event_WaveBegin(Handle hEvent, const char[] sEventName, bool bDontBroadcast) 
+public void Event_WaveBegin(Handle hEvent, const char[] sEventName, bool bDontBroadcast) 
 {
 	UpdateClasses();
 }
 
-public Action Event_WaveComplete(Handle hEvent, const char[] sEventName, bool bDontBroadcast) 
+public void Event_WaveComplete(Handle hEvent, const char[] sEventName, bool bDontBroadcast) 
 {
 	g_TFClass = view_as<TFClassType>(GetRandomInt(1, 9));
 	UpdateClasses();
 }
 
-public Action Event_PlayerSpawn(Handle hEvent, const char[] sEventName, bool bDontBroadcast)
+public void Event_PlayerSpawn(Handle hEvent, const char[] sEventName, bool bDontBroadcast)
 {
 	int iClient = GetClientOfUserId(GetEventInt(hEvent, "userid"));
 	Client_VerifySelection(iClient);
